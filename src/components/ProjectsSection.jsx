@@ -17,7 +17,7 @@ const projects = [
     description: "Collaborative Task Management System",
     image: "/projects/project1.png",
     tags: ["TypeScript", "React", "Dockerfile", "JWT", "..."],
-    githubUrl: "https://github.com/Kuhora",
+    githubUrl: "https://github.com/Kuhora/Ecommerce",
   },
   {
     id: 2,
@@ -26,7 +26,7 @@ const projects = [
       "A complete e-commerce platform with a secure backend, token-based authentication, an exclusive admin dashboard for product management, and integrated payment processing.",
     image: "/projects/project2.png",
     tags: ["Jsx", "React", "MongoDB", "JWT", "Express"],
-    githubUrl: "https://github.com/Kuhora",
+    githubUrl: "https://github.com/Kuhora/TaskManagementSystem",
   },
   {
     id: 3,
@@ -35,7 +35,7 @@ const projects = [
       "Interactive Corporate Dashboard with data visualization and other tools",
     image: "/projects/project3.png",
     tags: ["TypeScript", "Node.js", "React"],
-    githubUrl: "https://github.com/Kuhora",
+    githubUrl: "https://github.com/Kuhora/Dashboard",
   },
 ];
 
