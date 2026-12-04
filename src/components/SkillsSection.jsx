@@ -8,18 +8,42 @@ const skills = [
   { name: "TypeScript", level: 85, category: "frontend" },
   { name: "Tailwind CSS", level: 80, category: "frontend" },
   { name: "Next.js", level: 80, category: "frontend" },
+  { name: "Bootstrap", detail: "Responsive UI components", category: "frontend" },
+  { name: "KaTeX", detail: "Math rendering in RoadMath", category: "frontend" },
 
   { name: "Node.js", level: 80, category: "backend" },
   { name: "Express", level: 75, category: "backend" },
   { name: "NestJs", level: 70, category: "backend" },
   { name: "SQL", level: 65, category: "backend" },
   { name: "NoSql", level: 60, category: "backend" },
+  { name: "PostgreSQL", detail: "RoadMath database", category: "backend" },
+  { name: "MySQL", detail: "Advanced MySQL training", category: "backend" },
+  { name: "Supabase", detail: "Database and authentication in RoadMath", category: "backend" },
+  { name: "REST APIs", detail: "Web application backends", category: "backend" },
+  { name: "Python", detail: "Data science training", category: "backend" },
 
   { name: "Git/GitHub", level: 90, category: "tools" },
   { name: "VS Code", level: 95, category: "tools" },
+  { name: "Docker", detail: "Local database in RoadMath", category: "tools" },
+  { name: "Linux", detail: "Development environments", category: "tools" },
+  { name: "GitHub Actions", detail: "Automation in RoadMath", category: "tools" },
+  { name: "MCP", detail: "AI-assisted development", category: "tools" },
+
+  { name: "AWS", detail: "Cloud services", category: "cloud" },
+  { name: "Google Cloud Platform", detail: "Cloud services", category: "cloud" },
+  { name: "Clean Architecture", detail: "Separation of concerns", category: "architecture" },
+  { name: "Rust", detail: "Currently learning", category: "currently learning" },
 ];
 
-const categories = ["all", "frontend", "backend", "tools"];
+const categories = [
+  "all",
+  "frontend",
+  "backend",
+  "tools",
+  "cloud",
+  "architecture",
+  "currently learning",
+];
 
 export const SkillsSection = () => {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -39,6 +63,7 @@ export const SkillsSection = () => {
             <button
               key={key}
               onClick={() => setActiveCategory(category)}
+              aria-pressed={activeCategory === category}
               className={cn(
                 "px-5 py-2 rounded-full transition-colors duration-300 capitalize",
                 activeCategory === category
@@ -60,16 +85,18 @@ export const SkillsSection = () => {
               <div className="text-left mb-4">
                 <h3 className="font-semibold text-lg"> {skill.name}</h3>
               </div>
-              <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
-                <div
-                  className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]"
-                  style={{ width: skill.level + "%" }}
-                />
-              </div>
+              {skill.level !== undefined && (
+                <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
+                  <div
+                    className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]"
+                    style={{ width: skill.level + "%" }}
+                  />
+                </div>
+              )}
 
               <div className="text-right mt-1">
                 <span className="text-sm text-muted-foreground">
-                  {skill.level}%
+                  {skill.detail ?? skill.level + "%"}
                 </span>
               </div>
             </div>

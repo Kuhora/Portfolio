@@ -21,7 +21,7 @@ export const HeroSection = () => {
           </h1>
 
           <p className="text-lg md:text-xl text-muted-foreground max-2-2xl mx-auto opacity-0 animate-fade-in-delay-3">
-            As a Full Stack Web Developer, I’m dedicated to building high-quality applications and becoming better every single day. I’m actively looking for opportunities where I can grow my skills, collaborate with great teams, and deliver real value.
+            I&apos;m a Full Stack Software Developer focused on Node.js, TypeScript, React, and database-driven applications. I have professional experience in web development and software maintenance, with a strong interest in backend engineering, software architecture, and building reliable applications.
           </p>
 
           <div className="pt-4 opacity-0 animate-fade-in-delay-4">

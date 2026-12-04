@@ -2,6 +2,16 @@ import { ArrowRight, ExternalLink, Github } from "lucide-react";
 
 const projects = [
   {
+    id: 4,
+    title: "RoadMath",
+    description:
+      "A full-stack educational platform featuring 300 math questions, daily challenges, server-side answer validation, interactive whiteboard, and synchronized learning progress.",
+    image: "/projects/roadmath.png",
+    tags: ["TypeScript", "Next.js", "React", "Node.js", "PostgreSQL", "Supabase", "Tailwind CSS", "Docker"],
+    githubUrl: "https://github.com/Kuhora/RoadMath",
+    demoUrl: "https://roadmath.vercel.app",
+  },
+  {
     id: 1,
     title: "TaskFlow",
     description: "Collaborative Task Management System",

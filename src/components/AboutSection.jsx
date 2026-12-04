@@ -12,15 +12,15 @@ export const AboutSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h3 className="text-2xl font-semibold">
-              Passionate Web Developer
+              Full Stack Software Developer
             </h3>
 
             <p className="text-muted-foreground">
-              I’ve been studying Web Development for 2 years as a self-taught learner. I’m passionate about the creative freedom I have as a designer, but I also really enjoy tackling back-end challenges.
+              I started in technical support before moving into web development, where I maintained software and implemented new features. I worked as a Full Stack Developer at Tachyon (2023–2024).
             </p>
 
             <p className="text-muted-foreground">
-              I always aim to build responsive, accessible, and high-performance applications, staying up-to-date every day to keep up with the evolving industry.I love solving complex coding problems and I’m constantly striving to improve in every area. At the moment, I work on my projects independently, always focused on learning something new with every line of code.
+              I focus on Node.js, TypeScript, React, APIs, and databases. I’m currently learning Rust.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
@@ -45,9 +45,9 @@ export const AboutSection = () => {
                   <Code className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-left">
-                  <h4 className="font-semibold text-lg"> Web Development</h4>
+                  <h4 className="font-semibold text-lg">AI-Assisted Development</h4>
                   <p className="text-muted-foreground">
-                    Creating responsive websites and web applications with modern frameworks.
+                    I use Claude, Codex, and the Model Context Protocol (MCP) to analyze legacy code, assess the impact of changes, review code, and validate changes.
                   </p>
                 </div>
               </div>
@@ -58,9 +58,11 @@ export const AboutSection = () => {
                   <User className="h-6 w-6 text-primary" />
                 </div>
                 <div className="text-left">
-                  <h4 className="font-semibold text-lg">UI/UX Design</h4>
+                  <h4 className="font-semibold text-lg">Education and Languages</h4>
                   <p className="text-muted-foreground">
-                    Crafting intuitive interfaces and smooth user experiences.
+                    Systems Analysis and Development at Universidade São Judas.
+                    <br />
+                    Portuguese (native), English (advanced, C1), and Spanish (intermediate, B1).
                   </p>
                 </div>
               </div>
@@ -72,9 +74,15 @@ export const AboutSection = () => {
                 </div>
 
                 <div className="text-left">
-                  <h4 className="font-semibold text-lg">Back-end Development</h4>
+                  <h4 className="font-semibold text-lg">Selected Training</h4>
                   <p className="text-muted-foreground">
-                    Designing and implementing reliable APIs, databases, and server-side logic for high-performance web applications.
+                    Ironhack — Full Stack Development.
+                    <br />
+                    DIO — Node.js, SQL Database Specialist, .NET Developer, Advanced MySQL, and Full Stack TypeScript.
+                    <br />
+                    Origamid — Front-End Development, Web Development, and React.
+                    <br />
+                    Data Science with Python.
                   </p>
                 </div>
               </div>
