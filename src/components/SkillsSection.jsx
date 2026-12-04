@@ -1,74 +1,79 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-const skills = [
-  { name: "HTML/CSS", level: 90, category: "frontend" },
-  { name: "JavaScript", level: 80, category: "frontend" },
-  { name: "React", level: 90, category: "frontend" },
-  { name: "TypeScript", level: 85, category: "frontend" },
-  { name: "Tailwind CSS", level: 80, category: "frontend" },
-  { name: "Next.js", level: 80, category: "frontend" },
-  { name: "Bootstrap", detail: "Responsive UI components", category: "frontend" },
-  { name: "KaTeX", detail: "Math rendering in RoadMath", category: "frontend" },
+const core = "Core";
+const working = "Working knowledge";
 
-  { name: "Node.js", level: 80, category: "backend" },
-  { name: "Express", level: 75, category: "backend" },
-  { name: "NestJs", level: 70, category: "backend" },
-  { name: "SQL", level: 65, category: "backend" },
-  { name: "NoSql", level: 60, category: "backend" },
-  { name: "PostgreSQL", detail: "RoadMath database", category: "backend" },
-  { name: "MySQL", detail: "Advanced MySQL training", category: "backend" },
-  { name: "Supabase", detail: "Database and authentication in RoadMath", category: "backend" },
-  { name: "REST APIs", detail: "Web application backends", category: "backend" },
-  { name: "Python", detail: "Data science training", category: "backend" },
+const skillsByCategory = {
+  Frontend: [
+    { name: "HTML/CSS", detail: "Page structure and styling", level: core },
+    { name: "JavaScript", detail: "Web application logic", level: working },
+    { name: "React", detail: "Component-based interfaces", level: core },
+    { name: "TypeScript", detail: "Typed application code", level: core },
+    { name: "Tailwind CSS", detail: "Utility-first styling", level: working },
+    { name: "Next.js", detail: "Full-stack React apps", level: working },
+    { name: "Bootstrap", detail: "Responsive UI components", level: working },
+    { name: "KaTeX", detail: "Math rendering in RoadMath", level: working },
+  ],
+  Backend: [
+    { name: "Node.js", detail: "Server-side JavaScript", level: working },
+    { name: "Express", detail: "Routing and middleware", level: working },
+    { name: "NestJS", detail: "Modular backend services", level: working },
+    { name: "SQL", detail: "Relational data queries", level: working },
+    { name: "NoSQL", detail: "Non-relational databases", level: working },
+    { name: "PostgreSQL", detail: "RoadMath database", level: working },
+    { name: "MySQL", detail: "Advanced MySQL training", level: working },
+    { name: "Supabase", detail: "Data and auth in RoadMath", level: working },
+    { name: "REST APIs", detail: "HTTP endpoints", level: working },
+    { name: "Python", detail: "Data science training", level: working },
+  ],
+  Tools: [
+    { name: "Git/GitHub", detail: "Version control and collaboration", level: core },
+    { name: "VS Code", detail: "Code editing and debugging", level: core },
+    { name: "Docker", detail: "Local database in RoadMath", level: working },
+    { name: "Linux", detail: "Development environments", level: working },
+    { name: "GitHub Actions", detail: "Automation in RoadMath", level: working },
+    { name: "MCP", detail: "AI-assisted development", level: working },
+  ],
+  Cloud: [
+    { name: "AWS", detail: "Cloud infrastructure", level: working },
+    { name: "Google Cloud Platform", detail: "Cloud services", level: working },
+  ],
+  Architecture: [
+    { name: "Clean Architecture", detail: "Separation of concerns", level: working },
+  ],
+  "Currently Learning": [
+    { name: "Rust", detail: "Language fundamentals", level: "Learning" },
+  ],
+};
 
-  { name: "Git/GitHub", level: 90, category: "tools" },
-  { name: "VS Code", level: 95, category: "tools" },
-  { name: "Docker", detail: "Local database in RoadMath", category: "tools" },
-  { name: "Linux", detail: "Development environments", category: "tools" },
-  { name: "GitHub Actions", detail: "Automation in RoadMath", category: "tools" },
-  { name: "MCP", detail: "AI-assisted development", category: "tools" },
-
-  { name: "AWS", detail: "Cloud services", category: "cloud" },
-  { name: "Google Cloud Platform", detail: "Cloud services", category: "cloud" },
-  { name: "Clean Architecture", detail: "Separation of concerns", category: "architecture" },
-  { name: "Rust", detail: "Currently learning", category: "currently learning" },
-];
-
-const categories = [
-  "all",
-  "frontend",
-  "backend",
-  "tools",
-  "cloud",
-  "architecture",
-  "currently learning",
-];
+const categories = Object.keys(skillsByCategory);
+const columns = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
 export const SkillsSection = () => {
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState("All");
+  const showAll = activeCategory === "All";
+  const visibleCategories = showAll ? categories : [activeCategory];
 
-  const filteredSkills = skills.filter(
-    (skill) => activeCategory === "all" || skill.category === activeCategory
-  );
   return (
-    <section id="skills" className="py-24 px-4 relative bg-secondary/30">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
+    <section id="skills" className="py-16 sm:py-24 px-4 relative bg-secondary/30">
+      <div className="container mx-auto max-w-5xl max-sm:px-0">
+        <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">
           My <span className="text-primary"> Skills</span>
         </h2>
 
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category, key) => (
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {["All", ...categories].map((category) => (
             <button
-              key={key}
+              key={category}
+              type="button"
               onClick={() => setActiveCategory(category)}
               aria-pressed={activeCategory === category}
               className={cn(
-                "px-5 py-2 rounded-full transition-colors duration-300 capitalize",
+                "min-h-11 rounded-full border border-border px-3 py-2 text-sm font-medium motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 activeCategory === category
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/70 text-forefround hover:bd-secondary"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "bg-card text-foreground hover:bg-primary/10"
               )}
             >
               {category}
@@ -76,30 +81,36 @@ export const SkillsSection = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSkills.map((skill, key) => (
-            <div
-              key={key}
-              className="bg-card p-6 rounded-lg shadow-xs card-hover"
+        <div className={showAll ? cn(columns, "items-start gap-4") : undefined}>
+          {visibleCategories.map((category) => (
+            <section
+              key={category}
+              aria-label={category}
+              className={showAll ? "rounded-lg bg-card px-4 py-3 shadow-xs" : undefined}
             >
-              <div className="text-left mb-4">
-                <h3 className="font-semibold text-lg"> {skill.name}</h3>
-              </div>
-              {skill.level !== undefined && (
-                <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
-                  <div
-                    className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]"
-                    style={{ width: skill.level + "%" }}
-                  />
-                </div>
+              {showAll && (
+                <h3 className="border-b border-border pb-2 text-left text-base font-semibold">
+                  {category}
+                </h3>
               )}
 
-              <div className="text-right mt-1">
-                <span className="text-sm text-muted-foreground">
-                  {skill.detail ?? skill.level + "%"}
-                </span>
-              </div>
-            </div>
+              <ul className={showAll ? "divide-y divide-border" : cn(columns, "auto-rows-fr gap-4")}>
+                {skillsByCategory[category].map(({ name, detail, level }) => (
+                  <li
+                    key={name}
+                    className={showAll ? "py-2" : "min-h-24 rounded-lg bg-card p-4 shadow-xs motion-safe:card-hover"}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-left text-sm font-semibold">{name}</span>
+                      <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-xs font-medium text-foreground/80">
+                        {level}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-left text-sm leading-snug text-muted-foreground">{detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
       </div>
